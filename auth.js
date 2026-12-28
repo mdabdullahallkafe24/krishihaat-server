@@ -85,6 +85,19 @@ export const auth = betterAuth({
 
   trustedOrigins: [...new Set(trustedOrigins)],
 
+
+advanced: {
+  useSecureCookies: process.env.NODE_ENV === "production",
+  defaultCookieAttributes: {
+    sameSite: process.env.NODE_ENV === "production"
+      ? "none"
+      : "lax",
+    secure: process.env.NODE_ENV === "production",
+    httpOnly: true,
+  },
+},
+
+
   // ======================================
   // EMAIL AND PASSWORD AUTHENTICATION
   // ======================================
