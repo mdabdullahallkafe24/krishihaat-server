@@ -3250,7 +3250,14 @@ app.patch(
 
 app.get(
   "/api/v1/payments/:transactionId",
+  (req, res, next) => {
+    if (req.params.transactionId === "admin") {
+      return next("route");
+    }
+    next();
+  },
   requireAuth,
+
   async (req, res) => {
     try {
       const payment = await paymentsCollection.findOne(
@@ -3865,7 +3872,12 @@ app.get(
 // ============================================
 
 app.get(
+
+  [
   "/api/v1/admin/transactions",
+  "/api/v1/payments/admin"
+],
+
   requireAdmin,
   async (req, res) => {
     try {
