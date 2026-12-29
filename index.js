@@ -89,6 +89,7 @@ const SSL_IS_LIVE =
 const SSL_BASE_URL = SSL_IS_LIVE
   ? "https://securepay.sslcommerz.com"
   : "https://sandbox.sslcommerz.com";
+  ALLOWED_ORIGINS.add(SSL_BASE_URL);
 
 const SSL_INIT_URL =
   `${SSL_BASE_URL}/gwprocess/v4/api.php`;
