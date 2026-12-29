@@ -3326,7 +3326,11 @@ app.get("/api/health", (req, res) => {
 // ============================================
 
 app.get(
+
+ [
   "/api/v1/admin/dashboard",
+  "/api/v1/users/admin/stats"
+],
   requireAdmin,
   async (req, res) => {
     try {
