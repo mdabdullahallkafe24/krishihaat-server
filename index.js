@@ -2138,7 +2138,13 @@ app.delete(
 // ============================================
 
 app.get(
+
+
+  [
   "/api/v1/batches/operator/:id/orders",
+  "/api/v1/orders/batch/:id"
+],
+
   requireOperator,
   async (req, res) => {
     try {
